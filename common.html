@@ -68,14 +68,17 @@
 .planning-demo .record-details dd { margin: 0; }
 .planning-demo #dialog-content, .planning-demo .record-details dd { white-space: pre-wrap; overflow-wrap: anywhere; }
 .planning-demo .dialog-heading button { border: 0; font-size: 1.75rem; min-width: 44px; min-height: 44px; }
-.planning-demo .button-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.planning-demo .button-samples button { white-space: nowrap; }
-.planning-demo .button-samples .danger { color: #b42318; border-color: currentColor; }
-.planning-demo .button-samples .icon-button { width: 40px; height: 40px; padding: 0; font-size: 1.375rem; line-height: 1; }
-.planning-demo .button-samples button:hover { filter: brightness(.94); }
+.planning-demo #buttons { --accent: #181818; --line: #ddd; --muted: #f6f6f6; }
+.planning-demo #buttons .button-samples { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; }
+.planning-demo .button-samples button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; white-space: nowrap; border-color: #aaa; border-radius: 5px; font-size: 15px; font-weight: 500; }
+.planning-demo .button-samples .primary { border-color: #181818; min-width: 76px; }
+.planning-demo .button-samples .soft { background: #eee; border-color: #eee; }
+.planning-demo .button-samples .icon-button { width: 40px; padding: 0; }
+.planning-demo .button-samples button:hover { background: #eee; border-color: #222; }
+.planning-demo .button-samples .primary:hover { background: #444; }
 .planning-demo .button-samples button:active { transform: translateY(1px); }
-.planning-demo #button-feedback { margin: 10px 0 0; color: #49576a; font-size: .875rem; }
-@media (max-width: 1050px) { .planning-demo #buttons .grid { grid-template-columns: minmax(0, 1fr); } }
+.planning-demo #button-feedback { margin: 10px 0 0; color: #555; font-size: .875rem; }
+@media (max-width: 1140px) { .planning-demo #buttons .grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 540px) { .planning-demo #buttons .field { grid-template-columns: minmax(0, 1fr); } }
 </style></head>
 <body class="planning-demo"><a class="skip" href="#main">본문으로 이동</a><header><a href="index.html">With / 기획팀 스터디</a><nav aria-label="예제 메뉴"><a href="#list">검색·목록</a> <a href="#write">작성 폼</a> <a href="#buttons">버튼폼</a></nav></header>
@@ -349,56 +352,37 @@
 <section id="buttons" aria-labelledby="buttons-title">
   <h2 id="buttons-title" class="detail-section-title">버튼폼</h2>
   <div class="grid">
-    <div class="field" role="group" aria-label="저장·확인">
-      <span>저장·확인</span>
+    <div class="field" role="group" aria-label="기본">
+      <span>기본</span>
       <div class="button-samples">
-        <button type="button" class="primary">저장</button>
-        <button type="button" class="primary">확인</button>
-        <button type="button">취소</button>
-        <button type="button">임시저장</button>
-      </div>
-    </div>
-    <div class="field" role="group" aria-label="항목 관리">
-      <span>항목 관리</span>
-      <div class="button-samples">
-        <button type="button" class="primary">등록</button>
-        <button type="button">수정</button>
-        <button type="button">복사</button>
-        <button type="button" class="danger">삭제</button>
-      </div>
-    </div>
-    <div class="field" role="group" aria-label="검색·선택">
-      <span>검색·선택</span>
-      <div class="button-samples">
-        <button type="button" class="primary">검색</button>
-        <button type="button">초기화</button>
-        <button type="button">전체선택</button>
-        <button type="button">선택해제</button>
-      </div>
-    </div>
-    <div class="field" role="group" aria-label="파일">
-      <span>파일</span>
-      <div class="button-samples">
-        <button type="button">다운로드</button>
-        <button type="button">업로드</button>
-        <button type="button">인쇄</button>
-      </div>
-    </div>
-    <div class="field" role="group" aria-label="화면 이동">
-      <span>화면 이동</span>
-      <div class="button-samples">
-        <button type="button">이전</button>
-        <button type="button">다음</button>
-        <button type="button">목록</button>
-        <button type="button">닫기</button>
+          <button type="button" class="primary">저장</button>
+          <button type="button">취소</button>
+          <button type="button" class="soft"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6 M3 10a9 9 0 1 1 1 7"/></svg>초기화</button>
+          <button type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg>검색</button>
       </div>
     </div>
     <div class="field" role="group" aria-label="아이콘">
       <span>아이콘</span>
       <div class="button-samples">
-        <button type="button" class="icon-button" aria-label="빼기" title="빼기">−</button>
-        <button type="button" class="icon-button" aria-label="추가" title="추가">+</button>
-        <button type="button" class="icon-button" aria-label="닫기" title="닫기">×</button>
+          <button type="button" class="icon-button" aria-label="빼기" title="빼기"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <button type="button" class="icon-button" aria-label="추가" title="추가"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button type="button" class="icon-button" aria-label="닫기" title="닫기"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+          <button type="button" class="icon-button" aria-label="삭제" title="삭제"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+          <button type="button" class="icon-button" aria-label="인쇄" title="인쇄"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg></button>
+      </div>
+    </div>
+    <div class="field" role="group" aria-label="다운로드">
+      <span>다운로드</span>
+      <div class="button-samples">
+          <button type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#cf2929"><path d="M5 1h10l6 6v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/><path fill="#fff" opacity=".6" d="M15 1v6h6Z"/><text x="12" y="18" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="8">PDF</text></svg>PDF 다운로드<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5 M4 16v5h16v-5"/></svg></button>
+          <button type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#107346"><path d="M5 1h10l6 6v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/><path fill="#fff" opacity=".6" d="M15 1v6h6Z"/><text x="12" y="18" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="13">X</text></svg>엑셀 다운로드<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5 M4 16v5h16v-5"/></svg></button>
+      </div>
+    </div>
+    <div class="field" role="group" aria-label="업로드">
+      <span>업로드</span>
+      <div class="button-samples">
+          <button type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#cf2929"><path d="M5 1h10l6 6v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/><path fill="#fff" opacity=".6" d="M15 1v6h6Z"/><text x="12" y="18" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="8">PDF</text></svg>PDF 업로드<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5 M4 16v5h16v-5"/></svg></button>
+          <button type="button"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#107346"><path d="M5 1h10l6 6v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/><path fill="#fff" opacity=".6" d="M15 1v6h6Z"/><text x="12" y="18" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold" font-size="13">X</text></svg>엑셀 업로드<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5 M4 16v5h16v-5"/></svg></button>
       </div>
     </div>
   </div>
@@ -898,7 +882,8 @@ document.querySelector('#buttons').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const group = button.closest('[role="group"]').getAttribute('aria-label');
-  const name = button.getAttribute('aria-label') || button.textContent;
+  const name = button.getAttribute('aria-label') || [...button.childNodes]
+    .filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
   document.querySelector('#button-feedback').textContent = group + ' · ' + name + ' 버튼을 선택했습니다. 실제 작업은 실행되지 않습니다.';
 });
 </script></body></html>
